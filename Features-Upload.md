@@ -16,12 +16,13 @@ There are two ways to push stream to 0Storage.
   **NOTE:** 
   >
   > - Ubuntu doesn't support to concurrent push stream to many platforms. It is limited by a device can't be used for multiple-applications
-  >- Mac supports to concurrent push stream to many platforms
+  > - MacOS supports to concurrent push stream to many platforms
+  > - Windows is not tested yet
 
 ![LiveUpload:Sync](uml/usecase/live_upload_live.svg)
 
 
 ### Sync mode
-straming is downloaded from remote live feed(eg. youtube url), and continuous upload to 0Storage 
+stream is downloaded from remote live feed(eg. youtube url), and continuous upload to 0Storage 
 
 ![LiveUpload:Sync](uml/usecase/live_upload_sync.svg)
