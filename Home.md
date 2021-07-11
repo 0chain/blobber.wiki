@@ -1,13 +1,12 @@
-# Welcome 
-This is the official documentation of Blobber. Welcome to the 0Chain community!
+This is the official documentation of 0Storage. Welcome to the 0Chain community!
 
-Here you can learn all you need to know about Blobber’s architecture, understand how to deploy and use Blobber.
+Here you can learn all you need to know about 0Storage's architecture, understand how to deploy and use 0Storage.
 
-- **Concepts and Designs** You’ll find the core logic behind Blobber. You may start from here if you want to understand what is going on under our cool features and visualization.
+- **Concepts and Designs** You’ll find the core logic behind 0Storage. You may start from here if you want to understand what is going on under our cool features and visualization.
 
-- **Setup** A guide to installing Blobber. 
+- **Setup** A guide to installing 0Storage. 
 
-- **Protocols** The protocols show how blobber communicate with sharder, miners and clients. Anyone interested in development should definitely read this.
+- **Protocols** The protocols show how 0Storage communicates with sharder, miners and clients. Anyone interested in development should definitely read this.
   
 - **FAQs** A manifest of known issues with setup and secondary developments processes. Should you encounter any problems, check here first.
 
