@@ -4,7 +4,7 @@
 - Concepts and Designs
   + [Overview](https://github.com/0chain/blobber/wiki/Overview)
   + [Architecture](https://github.com/0chain/blobber/wiki/Architecture) 
-  + [Features](https://github.com/0chain/blobber/wiki/Features.md) 
+  + [Features](https://github.com/0chain/blobber/wiki/Features) 
 - Setup
 - Protocols
 - FAQs
