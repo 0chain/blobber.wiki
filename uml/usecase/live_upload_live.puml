@@ -6,20 +6,17 @@ actor viewer
 
 
  
-note "capture video and audio from\nlocal camera and microphone" as capture
 
 rectangle "Online Video Platform" {
 
   rectangle Youtube {
-    streamer -- capture
-    capture --> (youtube stream):push stream to youbute
+    streamer -->  (youtube stream):push stream to youbute
     (youtube stream) .> (youtube live feed):broadcast to viewer
     (youtube live feed) --> viewer: view video online on youtube's web/app
   }
 
   rectangle Tiktok {
-    streamer -- capture
-    capture --> (tiktok stream):push stream to tiktok
+    streamer -->  (tiktok stream):push stream to tiktok
     (tiktok stream) .> (tiktok live feed):broadcast to viewer
     (tiktok live feed) <-- viewer: view video online in tiktok's web/app
   }
@@ -27,6 +24,7 @@ rectangle "Online Video Platform" {
 }
 
 
+note "capture video and audio from\nlocal camera and microphone" as capture
 
 rectangle 0Storage {
   streamer -- capture
