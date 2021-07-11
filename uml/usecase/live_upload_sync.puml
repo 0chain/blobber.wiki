@@ -1,0 +1,46 @@
+@startuml live_upload_sync
+left to right direction
+skinparam packageStyle rectangle
+actor streamer
+actor viewer
+actor synchronizer
+ 
+rectangle "Online Video Platform" {
+
+  rectangle Youtube {
+    streamer --> (youtube stream):push stream to youbute
+    (youtube stream) .> (youtube live feed):broadcast to viewer
+    (youtube live feed) --> viewer: view video online on youtube's web/app
+    (youtube live feed) --> synchronizer: download stream(m3u8) from youtube's live feed
+  }
+
+  rectangle Tiktok {
+    streamer --> (tiktok stream):push stream to tiktok
+    (tiktok stream) .> (tiktok live feed):broadcast to viewer
+    (tiktok live feed) <-- viewer: view video online in tiktok's web/app
+    (tiktok live feed) <-- synchronizer: download stream(m3u8) from tiktok's live feed
+  }
+
+  rectangle 0Stream {
+    streamer --> (0Stream stream):push stream to 0Stream
+    (0Stream stream) .> (0Stream live feed):broadcast to viewer
+    (0Stream live feed) <-- viewer: view video online in 0Stream's web/app
+    (0Stream live feed) <-- synchronizer: download stream(m3u8) from 0Stream's live feed
+  }
+}
+
+
+
+rectangle 0Storage {
+  synchronizer -- (video processor): push stream
+  note "split stream into smaller clips files \nwith ffmpeg" as clips
+  (video processor) . clips 
+  clips .> (stream upload) 
+  note "upload video clips files" as upload
+  (stream upload) . upload 
+  upload .> blobber 
+  blobber <-- viewer: download/view video on 0chain's web/app instead of other online platform
+}
+
+
+@enduml

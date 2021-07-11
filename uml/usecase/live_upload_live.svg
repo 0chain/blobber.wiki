@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="820px" preserveAspectRatio="none" style="width:1388px;height:820px;background:#FFFFFF;" version="1.1" viewBox="0 0 1388 820" width="1388px" zoomAndPan="magnify"><defs><filter height="300%" id="fau0sdruvf4dt" width="300%" x="-1" y="-1"><feGaussianBlur result="blurOut" stdDeviation="2.0"/><feColorMatrix in="blurOut" result="blurOut2" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .4 0"/><feOffset dx="4.0" dy="4.0" in="blurOut2" result="blurOut3"/><feBlend in="SourceGraphic" in2="blurOut3" mode="normal"/></filter></defs><g><!--MD5=[b6a0699d9da2f9c497b33c7bee26e7b8]
+cluster Online Video Platform--><rect fill="#FFFFFF" filter="url(#fau0sdruvf4dt)" height="436" style="stroke:#000000;stroke-width:1.5;" width="239" x="556" y="7"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="162" x="594.5" y="22.5352">Online Video Platform</text><!--MD5=[6e23357b7ca67aa094f9fd7f937206bd]
+cluster Youtube--><rect fill="#FFFFFF" filter="url(#fau0sdruvf4dt)" height="176" style="stroke:#000000;stroke-width:1.5;" width="191" x="580" y="50"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="60" x="645.5" y="65.5352">Youtube</text><!--MD5=[2cc03e86ff592b5e0f5c4105bf5ad919]
+cluster Tiktok--><rect fill="#FFFFFF" filter="url(#fau0sdruvf4dt)" height="169" style="stroke:#000000;stroke-width:1.5;" width="177" x="587" y="250"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="48" x="651.5" y="265.5352">Tiktok</text><!--MD5=[f326de2f189856ad783311d002a1cd8c]
+cluster 0Storage--><rect fill="#FFFFFF" filter="url(#fau0sdruvf4dt)" height="341" style="stroke:#000000;stroke-width:1.5;" width="279" x="536" y="467"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="63" x="644" y="482.5352">0Storage</text><ellipse cx="675.3837" cy="191.9767" fill="#FEFECE" filter="url(#fau0sdruvf4dt)" rx="75.3837" ry="17.4767" style="stroke:#A80036;stroke-width:1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="107" x="621.8837" y="195.2678">youtube stream</text><ellipse cx="675.5467" cy="103.8093" fill="#FEFECE" filter="url(#fau0sdruvf4dt)" rx="79.5467" ry="18.3093" style="stroke:#A80036;stroke-width:1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="117" x="617.0467" y="107.1004">youtube live feed</text><ellipse cx="675.6987" cy="387.1397" fill="#FEFECE" filter="url(#fau0sdruvf4dt)" rx="68.6987" ry="16.1397" style="stroke:#A80036;stroke-width:1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="90" x="628.171" y="391.0562">tiktok stream</text><ellipse cx="675.5403" cy="301.9081" fill="#FEFECE" filter="url(#fau0sdruvf4dt)" rx="72.5403" ry="16.9081" style="stroke:#A80036;stroke-width:1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="100" x="625.0432" y="305.3341">tiktok live feed</text><ellipse cx="675.7079" cy="774.1416" fill="#FEFECE" filter="url(#fau0sdruvf4dt)" rx="76.2079" ry="17.6416" style="stroke:#A80036;stroke-width:1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="109" x="621.2079" y="777.4326">video processor</text><path d="M552,696.5 L552,721.8105 L799,721.8105 L799,706.5 L789,696.5 L552,696.5 " fill="#FBFB77" filter="url(#fau0sdruvf4dt)" style="stroke:#A80036;stroke-width:1.0;"/><path d="M789,696.5 L789,706.5 L799,706.5 L789,696.5 " fill="#FBFB77" style="stroke:#A80036;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="226" x="558" y="714.0684">split stream into smaller video clips</text><ellipse cx="675.6429" cy="643.8286" fill="#FEFECE" filter="url(#fau0sdruvf4dt)" rx="72.1429" ry="16.8286" style="stroke:#A80036;stroke-width:1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="99" x="625.4529" y="647.3054">stream upload</text><path d="M607.5,566.5 L607.5,591.8105 L743.5,591.8105 L743.5,576.5 L733.5,566.5 L607.5,566.5 " fill="#FBFB77" filter="url(#fau0sdruvf4dt)" style="stroke:#A80036;stroke-width:1.0;"/><path d="M733.5,566.5 L733.5,576.5 L743.5,576.5 L733.5,566.5 " fill="#FBFB77" style="stroke:#A80036;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="115" x="613.5" y="584.0684">upload video clips</text><ellipse cx="675.2967" cy="517.1909" fill="#FEFECE" filter="url(#fau0sdruvf4dt)" rx="49.7967" ry="14.6909" style="stroke:#A80036;stroke-width:1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="54" x="645.854" y="521.0922">blobber</text><!--MD5=[9dd02625e176feed07203523d4f746b4]
+entity streamer--><ellipse cx="36.5" cy="356" fill="#FEFECE" filter="url(#fau0sdruvf4dt)" rx="8" ry="8" style="stroke:#A80036;stroke-width:1.5;"/><path d="M36.5,364 L36.5,391 M23.5,372 L49.5,372 M36.5,391 L23.5,406 M36.5,391 L49.5,406 " fill="none" filter="url(#fau0sdruvf4dt)" style="stroke:#A80036;stroke-width:1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="61" x="6" y="425.0352">streamer</text><!--MD5=[fd01210c268511dfcaf9d6c7c067c6b3]
+entity viewer--><ellipse cx="1359" cy="271" fill="#FEFECE" filter="url(#fau0sdruvf4dt)" rx="8" ry="8" style="stroke:#A80036;stroke-width:1.5;"/><path d="M1359,279 L1359,306 M1346,287 L1372,287 M1359,306 L1346,321 M1359,306 L1372,321 " fill="none" filter="url(#fau0sdruvf4dt)" style="stroke:#A80036;stroke-width:1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="44" x="1337" y="340.0352">viewer</text><path d="M128,366.5 L128,407.1211 L334,407.1211 L334,376.5 L324,366.5 L128,366.5 " fill="#FBFB77" filter="url(#fau0sdruvf4dt)" style="stroke:#A80036;stroke-width:1.0;"/><path d="M324,366.5 L324,376.5 L334,376.5 L324,366.5 " fill="#FBFB77" style="stroke:#A80036;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="185" x="134" y="384.0684">capture video and audio from</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="185" x="134" y="399.3789">local camera and microphone</text><!--MD5=[be45ba479d5eb5b40cec38737b88ff33]
+link streamer to capture--><path d="M67.16,406.58 C101.96,415.13 159.55,415.46 196.09,407.56 " fill="none" id="streamer-capture" style="stroke:#A80036;stroke-width:1.0;"/><!--MD5=[be45ba479d5eb5b40cec38737b88ff33]
+link streamer to capture--><path d="M67.16,387 C83.71,387 105.43,387 127.58,387 " fill="none" id="streamer-capture-1" style="stroke:#A80036;stroke-width:1.0;"/><!--MD5=[be45ba479d5eb5b40cec38737b88ff33]
+link streamer to capture--><path d="M67.16,367.42 C101.96,358.87 159.55,358.54 196.09,366.44 " fill="none" id="streamer-capture-2" style="stroke:#A80036;stroke-width:1.0;"/><!--MD5=[275a795056495ed49d15f2fd08e108ba]
+link capture to youtube stream--><path d="M278.94,366.32 C366.39,327.78 552.79,245.64 634.6,209.58 " fill="none" id="capture-to-youtube stream" style="stroke:#A80036;stroke-width:1.0;"/><polygon fill="#A80036" points="639.36,207.48,629.5112,207.4485,634.7845,209.4961,632.7369,214.7694,639.36,207.48" style="stroke:#A80036;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="150" x="367" y="257.5684">push stream to youbute</text><!--MD5=[9e0f550a5c6eca94d07443b4a5654133]
+link youtube stream to youtube live feed--><path d="M675.5,174.19 C675.5,160.86 675.5,142.49 675.5,127.89 " fill="none" id="youtube stream-to-youtube live feed" style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#A80036" points="675.5,122.69,671.5,131.69,675.5,127.69,679.5,131.69,675.5,122.69" style="stroke:#A80036;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="123" x="602.5" y="153.5684">broadcast to viewer</text><!--MD5=[56f7669f0194d8153c7522582e54b217]
+link youtube live feed to viewer--><path d="M735.47,116.28 C848.45,140.66 1102.38,199.56 1307,277 C1315.25,280.12 1323.96,284.11 1331.8,287.99 " fill="none" id="youtube live feed-to-viewer" style="stroke:#A80036;stroke-width:1.0;"/><polygon fill="#A80036" points="1336.56,290.37,1330.2893,282.7754,1332.085,288.1397,1326.7207,289.9354,1336.56,290.37" style="stroke:#A80036;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="253" x="942.5" y="135.5684">view video online on youtube's web/app</text><!--MD5=[5a72e50872b2fa661017ff47edeafa38]
+link capture to tiktok stream--><path d="M334.07,387 C415.95,387 528.87,387 601.79,387 " fill="none" id="capture-to-tiktok stream" style="stroke:#A80036;stroke-width:1.0;"/><polygon fill="#A80036" points="606.97,387,597.97,383,601.97,387,597.97,391,606.97,387" style="stroke:#A80036;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="137" x="373.5" y="383.5684">push stream to tiktok</text><!--MD5=[5634ef6c945c51301b906f1a5ef04c17]
+link tiktok stream to tiktok live feed--><path d="M675.5,370.61 C675.5,357.46 675.5,338.87 675.5,324.36 " fill="none" id="tiktok stream-to-tiktok live feed" style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#A80036" points="675.5,319.21,671.5,328.21,675.5,324.21,679.5,328.21,675.5,319.21" style="stroke:#A80036;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="123" x="602.5" y="350.0684">broadcast to viewer</text><!--MD5=[0c88f81bf127d1b9a61ea6b691893aae]
+reverse link tiktok live feed to viewer--><path d="M753.56,302 C908.17,302 1248.89,302 1336.92,302 " fill="none" id="tiktok live feed-backto-viewer" style="stroke:#A80036;stroke-width:1.0;"/><polygon fill="#A80036" points="748.14,302,757.14,306,753.14,302,757.14,298,748.14,302" style="stroke:#A80036;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="236" x="951" y="298.5684">view video online in tiktok's web/app</text><!--MD5=[66ce6f780600d7e6de7a22aaf1502beb]
+link capture to video processor--><path d="M242.93,407.6 C276.52,468.76 384.64,650.5 528,739 C549.71,752.4 576.15,760.67 600.56,765.77 " fill="none" id="capture-to-video processor" style="stroke:#A80036;stroke-width:1.0;"/><polygon fill="#A80036" points="605.74,766.82,597.7024,761.1281,600.8376,765.8367,596.1291,768.9719,605.74,766.82" style="stroke:#A80036;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="154" x="365" y="593.5684">push stream to 0Storage</text><!--MD5=[1385564c5460ae1ec5808e73b31614df]
+link video processor to clips--><path d="M675.5,756.48 C675.5,744.86 675.5,733.23 675.5,721.61 " fill="none" id="video processor-clips" style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><!--MD5=[786e90fdc3ce8dadd65df0304eef1ed9]
+link clips to stream upload--><path d="M675.5,696.3 C675.5,686.33 675.5,676.35 675.5,666.38 " fill="none" id="clips-to-stream upload" style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#A80036" points="675.5,661.16,671.5,670.16,675.5,666.16,679.5,670.16,675.5,661.16" style="stroke:#A80036;stroke-width:1.0;"/><!--MD5=[759fb6ca9cf8f5c75b5c660a9f26d1bd]
+link stream upload to upload--><path d="M675.5,626.99 C675.5,615.24 675.5,603.49 675.5,591.75 " fill="none" id="stream upload-upload" style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><!--MD5=[136f13357d20db1a0e22ec156e667091]
+link upload to blobber--><path d="M675.5,566.41 C675.5,556.55 675.5,546.68 675.5,536.82 " fill="none" id="upload-to-blobber" style="stroke:#A80036;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#A80036" points="675.5,531.67,671.5,540.67,675.5,536.67,679.5,540.67,675.5,531.67" style="stroke:#A80036;stroke-width:1.0;"/><!--MD5=[568fd0ccec2ce6e93b4cfcdfc504f8a2]
+reverse link blobber to viewer--><path d="M719.62,506.6 C822.87,481.14 1091.69,411.56 1307,327 C1316.91,323.11 1327.54,318.05 1336.51,313.5 " fill="none" id="blobber-backto-viewer" style="stroke:#A80036;stroke-width:1.0;"/><polygon fill="#A80036" points="714.53,507.85,724.2267,509.5746,719.3841,506.6508,722.3079,501.8081,714.53,507.85" style="stroke:#A80036;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="474" x="832" y="323.5684">download/view video on 0chain's web/app instead of other online platform</text><!--MD5=[e2b805c113c8b44d6be641d14ca77550]
+@startuml live_upload_live
+left to right direction
+skinparam packageStyle rectangle
+actor streamer
+actor viewer
+
+
+ 
+note "capture video and audio from\nlocal camera and microphone" as capture
+
+rectangle "Online Video Platform" {
+
+  rectangle Youtube {
+    streamer - - capture
+    capture - -> (youtube stream):push stream to youbute
+    (youtube stream) .> (youtube live feed):broadcast to viewer
+    (youtube live feed) - -> viewer: view video online on youtube's web/app
+  }
+
+  rectangle Tiktok {
+    streamer - - capture
+    capture - -> (tiktok stream):push stream to tiktok
+    (tiktok stream) .> (tiktok live feed):broadcast to viewer
+    (tiktok live feed) <- - viewer: view video online in tiktok's web/app
+  }
+
+}
+
+
+
+rectangle 0Storage {
+  streamer - - capture
+  capture - -> (video processor) : push stream to 0Storage
+    note "split stream into smaller video clips" as clips
+  (video processor)  . clips 
+  clips .> (stream upload) 
+  note "upload video clips" as upload
+  (stream upload) . upload 
+  upload .> (blobber) 
+  (blobber) <- - viewer: download/view video on 0chain's web/app instead of other online platform
+}
+
+
+@enduml
+
+PlantUML version 1.2021.7(Sun May 23 20:40:07 CST 2021)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Default Encoding: UTF-8
+Language: en
+Country: CN
+--></g></svg>

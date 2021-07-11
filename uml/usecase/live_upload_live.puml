@@ -1,0 +1,44 @@
+@startuml live_upload_live
+left to right direction
+skinparam packageStyle rectangle
+actor streamer
+actor viewer
+
+
+ 
+note "capture video and audio from\nlocal camera and microphone" as capture
+
+rectangle "Online Video Platform" {
+
+  rectangle Youtube {
+    streamer -- capture
+    capture --> (youtube stream):push stream to youbute
+    (youtube stream) .> (youtube live feed):broadcast to viewer
+    (youtube live feed) --> viewer: view video online on youtube's web/app
+  }
+
+  rectangle Tiktok {
+    streamer -- capture
+    capture --> (tiktok stream):push stream to tiktok
+    (tiktok stream) .> (tiktok live feed):broadcast to viewer
+    (tiktok live feed) <-- viewer: view video online in tiktok's web/app
+  }
+
+}
+
+
+
+rectangle 0Storage {
+  streamer -- capture
+  capture --> (video processor) : push stream to 0Storage
+    note "split stream into smaller video clips" as clips
+  (video processor)  . clips 
+  clips .> (stream upload) 
+  note "upload video clips" as upload
+  (stream upload) . upload 
+  upload .> (blobber) 
+  (blobber) <-- viewer: download/view video on 0chain's web/app instead of other online platform
+}
+
+
+@enduml

@@ -11,12 +11,14 @@ There are two ways to push streaming to 0Storage.
 - sync mode
 
 ### Live mode
- streaming is captured directly from your local devices(camera and microphone), and continuous upload to 0Storage. Of course, streaming is also pushed to other platforms if you start it on other platforms (eg youtube streamm). 
+ streaming is captured directly from your local devices(camera and microphone), and continuous upload to 0Storage. Of course, streaming is also pushed to other platforms if you start it on other platforms (eg youtube stream). 
 
-  _NOTE: Ubuntu doesn't support to push streaming to many platforms. It is limited by a device can't be used for multiple-applications_
+  _NOTE: Ubuntu doesn't support to concurrent push streaming to many platforms. It is limited by a device can't be used for multiple-applications_
+
+![LiveUpload:Sync](uml/usercase/live_upload_live.svg)
 
 
 ### Sync mode
 straming is downloaded from remote live feed(eg. youtube url), and continuous upload to 0Storage 
 
-![LiveUpload:Sync](uml/live_upload_sync.svg)
+![LiveUpload:Sync](uml/usercase/live_upload_sync.svg)
