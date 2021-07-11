@@ -1,15 +1,23 @@
+# Welcome 
+This is the official documentation of Blobber. Welcome to the 0Chain community!
 
-# Blobber
-Blobber is a fully-featured interface service that enables storage providers(blobbers) to communicate with a 0Chain decentralized network for selling their storage space on the open market. With Blobber, storage providers are capable of performing storage transactions of any size while providing a single source of truth for storage data.
+Here you can learn all you need to know about Blobber’s architecture, understand how to deploy and use Blobber.
 
-## Powered with Docker
-Blobber leverages docker containers for storage providers to ensure consistency and standardization across the entire network. Containers allow quick replications of blobber instances while reducing the amount of time required to set up environments and resolve debugging issues.
+- **Concepts and Designs** You’ll find the core logic behind Blobber. You may start from here if you want to understand what is going on under our cool features and visualization.
 
-## Reduced Complexity
-With Blobber, changing and specifying the different configurations for storage providers can be done with few manual changes. In addition, the blobber information can be easily viewed through a browser dashboard which shows all the relevant information including used space, blobber id, capacity, and allocations. 
+- **Setup** A guide to installing Blobber. 
 
-## SSL Secured
-Blobber is securely developed to interact with the 0chain blockchain network for a reliable worldwide decentralized Cloud. All the communication is encrypted at rest and transit through https (Secure Socket Layer) to protect data relating to transactions, identity or privacy
+- **Protocols** The protocols show how blobber communicate with sharder, miners and clients. Anyone interested in development should definitely read this.
+  
+- **FAQs** A manifest of known issues with setup and secondary developments processes. Should you encounter any problems, check here first.
 
-## Integrated Infrastructure Layer
-Blobber services provide an integrated layer of infrastructure services including networking, storage, load balancer, DNS, and security to power storage transactions. These services can be deployed through docker-engine which can run on any Linux hosts or cloud.
+You might also find these links interesting:
+
+- For support related to blobber installation check our [community forum](https://community.0chain.net/)
+- If you want to automate 0Chain deployment using Kubernetes please have a look at 0miner documentation [here](https://docs.0chain.net/0chain/0miner)
+- You might also want to check our 0Chain blog [here](https://medium.com/0chain) for additional information
+- Join our community chat directly on [Telegram](https://t.me/Ochain) or [Twitter](https://twitter.com/0chain)
+- The latest and old releases are all available at [Blobber release page](https://github.com/0chain/blobber/releases). 
+
+
+We’re always looking for help to improve our documentation and codes, so please don’t hesitate to [file an issue](https://github.com/0chain/blobber/issues/new) if you see any problems. Or better yet, directly contribute by submitting a pull request to help us get better!
