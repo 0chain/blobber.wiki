@@ -12,7 +12,7 @@ rectangle "Online Video Platform" {
   rectangle Youtube {
     streamer -->  (youtube stream):push stream to youbute
     (youtube stream) .> (youtube live feed):broadcast to viewer
-    (youtube live feed) --> viewer: view video online on youtube's web/app
+    (youtube live feed) <-- viewer: view video online on youtube's web/app
   }
 
   rectangle Tiktok {

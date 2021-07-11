@@ -19,10 +19,10 @@ There are two ways to push stream to 0Storage.
   > - MacOS supports to concurrent push stream to many platforms
   > - Windows is not tested yet
 
-![LiveUpload:Sync](uml/usecase/live_upload_live.svg)
+![LiveUpload:Sync](uml/usecase/live_upload_live.png)
 
 
 ### Sync mode
 stream is downloaded from remote live feed(eg. youtube url), and continuous upload to 0Storage 
 
-![LiveUpload:Sync](uml/usecase/live_upload_sync.svg)
+![LiveUpload:Sync](uml/usecase/live_upload_sync.png)

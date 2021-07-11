@@ -1,6 +1,6 @@
 {
     "go.formatTool": "goimports",
-    "plantuml.exportFormat": "svg",
+    // "plantuml.exportFormat": "svg",
    "plantuml.exportOutDir": ".",
     "plantuml.exportSubFolder":false,
 }
