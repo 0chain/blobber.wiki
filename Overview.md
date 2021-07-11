@@ -1,4 +1,3 @@
-
 # Blobber
 Blobber is a fully-featured interface service that enables storage providers(blobbers) to communicate with a 0Chain decentralized network for selling their storage space on the open market. With Blobber, storage providers are capable of performing storage transactions of any size while providing a single source of truth for storage data.
 
