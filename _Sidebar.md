@@ -3,7 +3,7 @@
 - [Home](Home)
 - Concepts and Designs
   + [Overview](Overview)
-  + [Architecture](rchitecture) 
+  + [Architecture](Architecture) 
   + [Features](Features) 
 - Setup
 - Protocols
