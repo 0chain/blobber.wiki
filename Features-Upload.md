@@ -19,4 +19,4 @@ There are two ways to push streaming to 0Storage.
 ### Sync mode
 straming is downloaded from remote live feed(eg. youtube url), and continuous upload to 0Storage 
 
-![LiveUpload:Sync](uml/live_upload_sync.png)
+![LiveUpload:Sync](uml/live_upload_sync.svg)
