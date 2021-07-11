@@ -1,4 +1,4 @@
-- [Welcome](Home.md)
+- [Welcome](https://github.com/0chain/blobber/wiki/Home)
 - Concepts and Designs
 - Setup
 - Protocols
