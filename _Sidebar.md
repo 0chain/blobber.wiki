@@ -6,5 +6,5 @@
   + [Architecture](Architecture) 
   + [Features](Features) 
 - Setup
-- Protocols
+- [Protocols](Protocols)
 - FAQs
