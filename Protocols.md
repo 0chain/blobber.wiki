@@ -17,7 +17,7 @@ For better performance on memory and persistence, we have a `CompactMerkleTree` 
 
 ### What is `CompactMerkleTree`?
 
-It is a `MerkleTree` which nodes are labelled and removed as can as possible. 
+It is a `MerkleTree` which nodes are labelled and removed as soon as possible. 
 
 In `MerkleTree`, all leaf nodes are added and keep in memory before computing hash. It computes hash from leaf nodes to root node level by level.
 
