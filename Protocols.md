@@ -63,4 +63,4 @@ See detail on exmaple:
   ![Challenge Hash](assests/hash/challenge_hash.png)
 
 *NOTE:* 
-> `Challenge Hash` was computed hash with `MerkleTree`  in which every leaf node is labelled with `sha3`, and every non-leaf node is labelled with the cryptographic hash of the labels of its child nodes. `sha3` asks fully load `block..1-n`,`block..2-n`...`block..1024-n` on memory before computing hash for  leaf node `L..n`. I has the same issue as `sha1` in `Actual File Hash` and `Content Hash`. That is why every leaf node is labelled with `MerkleTree` instead of `sha3` now.
+> `Challenge Hash` was computed hash with `MerkleTree`  in which every leaf node is labelled with `sha3`, and every non-leaf node is labelled with the cryptographic hash of the labels of its child nodes. `sha3` asks fully load `block..1-n`,`block..2-n`...`block..1024-n` on memory before computing hash for  leaf node `L..n`. I has the same issue as `sha1` in `Actual File Hash` and `Content Hash`. That is why every leaf node is labelled with `CompactMerkleTree` instead of `sha3` now.
