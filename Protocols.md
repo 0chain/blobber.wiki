@@ -1,5 +1,3 @@
-# Protocols
-
 ## File Hash
 
 There are 3 hashes for a file on blobber:
@@ -42,7 +40,7 @@ For example:
 `CompactMerkleTree` is better than `MerkleTree` to persist to disk or keep in memory.
 
 *NOTE:* 
-  > Acutal File Hash and Content Hash were hashed with `SHA1`. `SHA1` asks fully load content on memory before computing hash. It asks higher meomory usage for large file. And it also blocks chunked upload feature.  In `MerkelTree`, a file can be read and computed chunk by chunk. That is why we update them with CompactMerkleTree now.
+  > Acutal File Hash and Content Hash were computed hash with `sha1`. `sha1` asks fully load content on memory before computing hash. It asks higher meomory usage for large file. And it also blocks chunked upload feature.  In `MerkelTree`, a file can be read and computed chunk by chunk. That is why we update them with CompactMerkleTree now.
 
 
 `Challenge Hash` is also computed by `MerkleTree`. For [1.8 Outsurcing Attack](https://github.com/0chain/docs), we have a `FixedMerkleTree` here.
@@ -63,3 +61,6 @@ It is a `MerkleTree` in which every leaf node is labelled with the `MerkleTree` 
 
 See detail on exmaple:
   ![Challenge Hash](assests/hash/challenge_hash.png)
+
+*NOTE:* 
+> `Challenge Hash` was computed hash with `MerkleTree`  in which every leaf node is labelled with `sha3`, and every non-leaf node is labelled with the cryptographic hash of the labels of its child nodes. `sha3` asks fully load `block..1-n`,`block..2-n`...`block..1024-n` on memory before computing hash for  leaf node `L..n`. I has the same issue as `sha1` in `Actual File Hash` and `Content Hash`. That is why every leaf node is labelled with `MerkleTree` instead of `sha3` now.
