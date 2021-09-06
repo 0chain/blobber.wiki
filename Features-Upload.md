@@ -1,28 +1,25 @@
 ## Upload
+Chunked upload is built-in. It provides a way to reliably upload large files to 0Storage by chunking them into a sequence of parts that can be uploaded individually.
+
+![ChunkedUpload](uml/usecase/chunked_upload.png)
 
 
-## Stream Upload
+## SyncUpload
 
+download segment files from remote feed(eg. youtube url), encode and upload them to 0Storage
 
-## Live Upload
+![LiveUpload:Sync](uml/usecase/live_upload_sync.png)
 
-There are two ways to push stream to 0Storage.
-- Live mode
-- sync mode
+## LiveUpload
 
-### Live mode
- stream is captured directly from your local devices(camera and microphone), and continuous upload to 0Storage. Of course, stream is also pushed to other platforms if you start it on other platforms (eg youtube stream). 
+capture video and audio stream from your local devices(camera and microphone), encode and upload them to 0Storage. 
+ 
+On MacOS, stream can concurrent push to many platforms.
 
-  **NOTE:** 
-  >
-  > - Ubuntu doesn't support to concurrent push stream to many platforms. It is limited by a device can't be used for multiple-applications
-  > - MacOS supports to concurrent push stream to many platforms
-  > - Windows is not tested yet
+**NOTE:** 
+> - Ubuntu/Windows doesn't support to concurrent push stream to many platforms. It is limited by a device can't be used for multiple-applications
+
 
 ![LiveUpload:Sync](uml/usecase/live_upload_live.png)
 
 
-### Sync mode
-stream is downloaded from remote live feed(eg. youtube url), and continuous upload to 0Storage 
-
-![LiveUpload:Sync](uml/usecase/live_upload_sync.png)

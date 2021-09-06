@@ -1,0 +1,55 @@
+@startuml chunked upload
+
+actor User
+control Blobbers
+control 0Chain
+control Validators
+
+group File Upload
+autonumber 1
+
+note over User,Blobbers
+ t-of-n erasure coding. E.g., 10 of 16 where data (10) + parity (6) are 
+ stored with 16 blobbers. Upload/download is very fast becasue of the 
+ built-in concurrency of using several blobbers.
+end note
+
+loop till done
+    group Upload erasuer coded fragments to blobbers    
+        User -> User: Read t chunks, erasure code them into n fragments
+        User -> User: Encrypt fragments if it is neccesary
+        User -> Blobbers : POST request - Upload the chunk (path, metadata, connection id)
+        Blobbers --> User : Chunk upload successful
+    end
+
+end
+
+
+User -> Blobbers: Provide writer markers, commit write files
+Blobbers -> Blobbers: Validate write markers, write PreRedeem  and store the content
+Blobbers -> User: File commit successful
+Blobbers -> 0Chain: Redeem writer markers in a backgroud worker
+0Chain -> 0Chain: Validate write markers and provide rewards
+
+end 
+
+
+
+group Blockchain Verifiable Storage Reliablity
+autonumber 1
+
+0Chain -> 0Chain: Picks a random blobber and content for verification once a write marker is validated and rewarded
+note over Blobbers,0Chain: Blobber stake is put aside which is given back on passing the challenge
+Blobbers -> 0Chain: Queries the blockchain for open challenges
+Blobbers -> Validators : Provides cryptographically verifiable proof of content
+Validators -> 0Chain: Query the blockchain to get the challenge for verification
+Validators -> Validators: Validate challenge request, validate write marker and content 
+Validators -> Blobbers: Provide proof of verification
+Blobbers -> 0Chain: Submit the aggregate verification proof to pass challenge
+0Chain -> Validators: Qeury proof of verification
+0Chain -> 0Chain: Validate challenge response and provide rewards
+note over Blobbers,0Chain: Blobber receives the set-aside stake along with additional reward
+
+end
+
+@enduml
