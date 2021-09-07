@@ -41,7 +41,7 @@ autonumber 1
 0Chain -> 0Chain: Picks a random blobber and content for verification once a write marker is validated and rewarded
 note over Blobbers,0Chain: Blobber stake is put aside which is given back on passing the challenge
 Blobbers -> 0Chain: Sync and accept open challenges from the blockchain
-Blobbers -> Validators : Process acceptted challenges,provides cryptographically verifiable proof of content
+Blobbers -> Validators : Process accepted challenges,provides cryptographically verifiable proof of content
 Validators -> 0Chain: Query the blockchain to get the challenge for verification
 Validators -> Validators: Validate challenge request, validate write marker and content 
 Validators -> Blobbers: Provide proof of verification
