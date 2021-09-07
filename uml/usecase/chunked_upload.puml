@@ -26,10 +26,10 @@ end
 
 
 User -> Blobbers: Provide writer markers, commit write files
-Blobbers -> Blobbers: Validate write markers, write PreRedeem  and store the content
+Blobbers -> Blobbers: Validate write markers, write PreRedeem and store the content
 Blobbers -> User: File commit successful
 Blobbers -> 0Chain: Redeem writer markers in a backgroud worker
-0Chain -> 0Chain: Validate write markers and provide rewards
+0Chain -> 0Chain: Validate write markers and may provide some rewards
 
 end 
 
@@ -40,16 +40,16 @@ autonumber 1
 
 0Chain -> 0Chain: Picks a random blobber and content for verification once a write marker is validated and rewarded
 note over Blobbers,0Chain: Blobber stake is put aside which is given back on passing the challenge
-Blobbers -> 0Chain: Queries the blockchain for open challenges
-Blobbers -> Validators : Provides cryptographically verifiable proof of content
+Blobbers -> 0Chain: Sync and accept open challenges from the blockchain
+Blobbers -> Validators : Process acceptted challenges,provides cryptographically verifiable proof of content
 Validators -> 0Chain: Query the blockchain to get the challenge for verification
 Validators -> Validators: Validate challenge request, validate write marker and content 
 Validators -> Blobbers: Provide proof of verification
 Blobbers -> 0Chain: Submit the aggregate verification proof to pass challenge
-0Chain -> Validators: Qeury proof of verification
 0Chain -> 0Chain: Validate challenge response and provide rewards
-note over Blobbers,0Chain: Blobber receives the set-aside stake along with additional reward
+note over Blobbers,0Chain: The Blobber stake is not slashed if they pass the challenge\nBlobber receives reward based on their write price per GB data they store
 
 end
+
 
 @enduml
