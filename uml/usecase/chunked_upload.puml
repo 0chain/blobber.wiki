@@ -2,6 +2,7 @@
 
 actor User
 control Blobbers
+
 control 0Chain
 control Validators
 
@@ -15,7 +16,7 @@ note over User,Blobbers
 end note
 
 loop till done
-    group Upload erasuer coded fragments to blobbers    
+    group Upload erasure coded fragments
         User -> User: Read t chunks, erasure code them into n fragments
         User -> User: Encrypt fragments if it is neccesary
         User -> Blobbers : POST request - Upload the chunk (path, metadata, connection id)
@@ -25,22 +26,75 @@ loop till done
 end
 
 
-User -> Blobbers: Provide writer markers, commit write files
+group lock writer marker
+    loop 3 times   
+        User -> User: set i=1, M=2/3*T
+        loop till n == M or i == T
+            note over User, Blobbers
+                if a blobber times out, the device can skip the blobber and contact the next blobber. However, there are some restrictions:
+                • A minimum of M blobbers must accept the marker. M can be configurable, but should be more than 2/3 of the blobbers.
+                • If a device fails to lock enough blobbers, it should release the lock on all blobbers.
+            end note
+            User -> Blobbers: acquire lock on blobber i
+            alt #Moccasin locked
+                return return allocation state tree
+                note right
+                    lock is acquired on blobber i, move to next blobber if n<M
+                end note
+                User -> User: set i=i+1, n=n+1 
+            else #Linen pending
+                Blobbers -> User: notify user to wait and retry
+                note right
+                    lock is acquired by other user
+                end note
+                User -> User: sleep 1s
+            else  fails: timeout or down
+                alt #Tan i == T and n < M
+                    break 
+                        loop 1..T
+                            User -> Blobbers: release lock on all blobbers
+                        end
+                    end
+                else
+                    User -> User: set i = i+1, retry acquire lock on next blobber
+                end
+            end
+        end 
+
+        User -> User: sleep 1s
+     
+    end
+
+end
+
+
+User -> Blobbers: Provide new writer markers, commit write files
+
+activate Blobbers 
 Blobbers -> Blobbers: Validate write markers, write PreRedeem and store the content
 Blobbers -> User: File commit successful
+deactivate Blobbers
+
+
 Blobbers -> 0Chain: Redeem writer markers in a backgroud worker
+
+activate 0Chain 
 0Chain -> 0Chain: Validate write markers and may provide some rewards
-
 end 
-
-
+deactivate 0Chain
 
 group Blockchain Verifiable Storage Reliablity
 autonumber 1
 
+activate 0Chain 
 0Chain -> 0Chain: Picks a random blobber and content for verification once a write marker is validated and rewarded
+
+
 note over Blobbers,0Chain: Blobber stake is put aside which is given back on passing the challenge
+deactivate 0Chain
 Blobbers -> 0Chain: Sync and accept open challenges from the blockchain
+
+
 Blobbers -> Validators : Process accepted challenges,provides cryptographically verifiable proof of content
 Validators -> 0Chain: Query the blockchain to get the challenge for verification
 Validators -> Validators: Validate challenge request, validate write marker and content 
