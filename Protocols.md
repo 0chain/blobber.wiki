@@ -38,10 +38,7 @@ For example:
    ![MerkleTree vs CompactMerkleTree](assests/hash/merkle_tree_vs_shrinked_merkle_tree_3.png)
 
 
-`CompactMerkleTree` is better than `MerkleTree` to persist to disk or keep in memory.
-
-*NOTE:* 
-  > Acutal File Hash and Content Hash were computed hash with `sha1`. `sha1` asks fully load content on memory before computing hash. It asks higher meomory usage for large file. And it also blocks chunked upload feature.  In `MerkelTree`, a file can be read and computed chunk by chunk. That is why we update them with CompactMerkleTree now.
+`CompactMerkleTree` is better than `MerkleTree` to persist tree to disk or keep in memory.
 
 
 `Challenge Hash` is also computed by `MerkleTree`. For [1.8 Outsurcing Attack](https://github.com/0chain/docs), we have a `FixedMerkleTree` here.
