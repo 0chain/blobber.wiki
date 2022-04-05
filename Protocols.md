@@ -2,15 +2,16 @@
 
 There are 3 hashes for a file on blobber:
 - Actual File Hash
-  > it is used to verify the checksum of downloaded file on clients. It is hash of original file. It is `reference_objects.actual_file_hash` in database.
+  > it is used to verify the checksum of downloaded file on clients. It is the hash of original file. It is `reference_objects.actual_file_hash` in database.
 - Content Hash
   > it is used to verify the checksum of uploaded data blocks on blobber server. It is hash of data blocks that is sharded by `ErasureEncoder` on client and uploaded on a blobber. It is `reference_objects.content_hash` in database. 
 - Challenge Hash
   > it is used to verfiy challenge on validator based on challenge protocol. It is `reference_objects.merkle_root` in database.
 
 ## Hash Method
+  - `Actual File Hash` is computed by sha256  
 
-  `Actual File Hash` and `Content Hash` are computed by [MerkleTree](https://en.wikipedia.org/wiki/Merkle_tree).
+  - `Content Hash` is computed by [MerkleTree](https://en.wikipedia.org/wiki/Merkle_tree).
   > A hash tree or Merkle tree is a tree in which every leaf node is labelled with the cryptographic hash of a data block, and every non-leaf node is labelled with the cryptographic hash of the labels of its child nodes.
 
 For better performance on memory and persistence, we have a `CompactMerkleTree` here.
