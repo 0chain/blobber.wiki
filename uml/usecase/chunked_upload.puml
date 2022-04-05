@@ -17,9 +17,11 @@ end note
 
 loop till done
     group Upload erasure coded fragments
-        User -> User: Read t chunks, erasure code them into n fragments
-        User -> User: Encrypt fragments if it is neccesary
-        User -> Blobbers : POST request - Upload the chunk (path, metadata, connection id)
+        loop read --chunknumber chunks or EOF
+            User -> User: Read next chunk, erasure code them into n fragments
+            User -> User: Encrypt fragments if it is neccesary
+        end
+        User -> Blobbers : POST request - Upload the chunks (path, metadata, connection id)
         Blobbers --> User : Chunk upload successful
     end
 
