@@ -6,7 +6,7 @@ There are 3 hashes for a file on blobber:
 - Content Hash
   > it is used to verify the checksum of uploaded data blocks on blobber server. It is hash of data blocks that is sharded by `ErasureEncoder` on client and uploaded on a blobber. It is `reference_objects.content_hash` in database. 
 - Challenge Hash
-  > it is used to verfiy challenge on validator based on challenge protocol. It is `reference_objects.merkle_root` in database.
+  > it is used to verify challenge on validator based on challenge protocol. It is `reference_objects.merkle_root` in database.
 
 ## Hash Method
   - `Actual File Hash` is computed by sha256  
