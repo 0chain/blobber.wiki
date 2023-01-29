@@ -30,8 +30,8 @@ We add Rollback, to be able to rollback pre-committed state S1(pic) to committed
 ## Data manipulation
 `/v1/file` and `/v1/dir` uses pre-committed state to manipulate it, so instead of merged state before, we will use files from ``connectionObj.ApplyChanges`` section to build state upon
 
-##Empty commit
+## Empty commit
 It is suggested to send empty writemarker after client session is ended to commit all the changes and empty pre-commit and speculative sections.
 
-##Challenge protocol
+## Challenge protocol
 Challenge protocol do not change, everything works the same, the only difference is that rolled back data can be challenged and processed the same way as regular challenge. It is added for generality, to change as less as possible.
