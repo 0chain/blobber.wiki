@@ -6,5 +6,7 @@
   + [Architecture](Architecture) 
   + [Features](Features) 
 - Setup
-- [Protocols](Protocols)
+- Protocols list
+  + [Protocols](Protocols)
+  + [Two Commit](TwoCommit)
 - FAQs
