@@ -13,6 +13,11 @@ To provide a way to get back to previous correct state (S0), even if it is commi
 # Implementation
 We should assume that client-blobber interactions (data upload, connection_commit) are decoupled from blobber-blockchain-validator interactions (write_marker submit, challenge complete). It is achieved mainly by using chains of writemarkers during completing challenges, which in order allows blobbers not to store all the versions of allocations, but use the latest one and do not store any earlier versions. 
 
+Regular flow
+![image](https://user-images.githubusercontent.com/5922236/233192682-8d5adb01-40be-46d6-aa61-7a6aaf349dd0.png)
+
+
+
 ## Pre-committed section
 At the moment changes are stored to `getAllocTempDir` (tmp) directory. We will add new directory ``getAllocPreCommitDir`` (precommit). After changes are pre-committed they are moved to this directory from `getAllocTempDir`. It will allow us to store S1 (pic) in the different isolated sandbox.
 
@@ -35,3 +40,5 @@ It is suggested to send empty writemarker after client session is ended to commi
 
 ## Challenge protocol
 Challenge protocol do not change, everything works the same, the only difference is that rolled back data can be challenged and processed the same way as regular challenge. It is added for generality, to change as less as possible.
+
+
