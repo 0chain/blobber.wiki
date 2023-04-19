@@ -13,9 +13,21 @@ To provide a way to get back to previous correct state (S0), even if it is commi
 # Implementation
 We should assume that client-blobber interactions (data upload, connection_commit) are decoupled from blobber-blockchain-validator interactions (write_marker submit, challenge complete). It is achieved mainly by using chains of writemarkers during completing challenges, which in order allows blobbers not to store all the versions of allocations, but use the latest one and do not store any earlier versions. 
 
-Simple flow
-![image](https://user-images.githubusercontent.com/5922236/233193065-2d4048ad-957f-44bd-9246-4b3fd0f2e705.png)
+## Direct flow
+- user uploads 2 files, f1 and f2
+- user commits them with writemarker W1
+- files are moved to precommit directory with version 1
+- user uploads f3 and deletes f2
+- user commits with writemarker W2
+- f1 and f2 are moved to filestore with version 1
+- f3 and delete of f2 (REF table record) are moved to the precommit dir with version 2
+- user uploads f4
+- user commits with W3
+- f2 is deleted in filestore, f3 is added changing fs version to 2
+- f4 is moved to precommit changing the version to 3
+![image](https://user-images.githubusercontent.com/5922236/233194168-3a6bdf29-ce94-42d9-a416-eb126d7c4689.png)
 
+## Rollback flow
 
 
 ## Pre-committed section
