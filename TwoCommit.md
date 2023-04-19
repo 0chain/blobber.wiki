@@ -14,7 +14,7 @@ To provide a way to get back to previous correct state (S0), even if it is commi
 We should assume that client-blobber interactions (data upload, connection_commit) are decoupled from blobber-blockchain-validator interactions (write_marker submit, challenge complete). It is achieved mainly by using chains of writemarkers during completing challenges, which in order allows blobbers not to store all the versions of allocations, but use the latest one and do not store any earlier versions. 
 
 ## Direct flow
-![image](https://user-images.githubusercontent.com/5922236/233198209-3d107bd0-2784-4b47-9c23-e87e32132d10.png)
+![image](https://user-images.githubusercontent.com/5922236/233198555-879cb004-71d8-4796-859b-1ce5c0a8f286.png)
 
 - user uploads 2 files, f1 and f2
 - user commits them with writemarker W1
@@ -29,7 +29,7 @@ We should assume that client-blobber interactions (data upload, connection_commi
 - f4 is moved to precommit changing the version to 3
 
 ## Rollback flow
-![image](https://user-images.githubusercontent.com/5922236/233197867-60cd4caa-b759-4ed2-b773-e73d7c5a40ad.png)
+![image](https://user-images.githubusercontent.com/5922236/233198673-b305d971-ab14-48fe-990a-0b04fd2fff24.png)
 
 - user uploads 2 files, f1 and f2
 - user commits them with writemarker W1
@@ -42,6 +42,38 @@ We should assume that client-blobber interactions (data upload, connection_commi
 - user rollbacks with empty writemarker W2e
 - precommit dir is discarded as well as temp dir and allocation gets back to version 1
 - f3 is aploaded and committed with writemarker W3
+
+## Allocation versioning
+We need to introduce a common version of allocation to be able to sync the state of each blobber. We will use writemarker.timestamp for that purpose. User should issue writemarkers all with exactly the same timestamp when committing the write, the version of allocation is the timestamp of corresponding writemarker to precommit directory. 
+
+##Empty writemarker
+```go
+type WriteMarker struct {
+	AllocationRoot         string           `json:"allocation_root"` // the root of previous allocation
+	PreviousAllocationRoot string           `json:"prev_allocation_root"` // the root of the same previous allocation
+	FileMetaRoot           string           `json:"file_meta_root"` // the same as previous
+	AllocationID           string           `json:"allocation_id"` 
+	Size                   int64            `json:"size"` //is zero
+	BlobberID              string           `json:"blobber_id"`
+	Timestamp              common.Timestamp `json:"timestamp"` //the same as timestamp of reverted writemarker
+	ClientID               string           `json:"client_id"`
+	Signature              string           `json:"signature"`
+}
+
+```
+Empty writemarker is used to rollback the writemarker of current precommit directory and discard those changes.
+
+The timestamp of empty writemarker should be exactly the same as the version of precommit directory user wants to rollback. After the rollback version of commit directory is used (empty writemarker is skipped)
+
+Empty writemarker is committed to blockchain as usual writemarker.
+
+
+## Challenge protocol
+Writemarker is used as a proof of rollback, so instead of writemarker chains validator and blobber should operate on wrietmarker trees, pretty simple though. 
+The only situation when trees will be used is when rolled back allocation root is challenged, in that case validator provides following proof:
+![image](https://user-images.githubusercontent.com/5922236/233201570-7ef2dc83-14f9-433a-8808-7415018a093e.png)
+
+This tree shows to validator that blobber doesn't have allocation of version 1 locally, also it doesn't have any direct siblings of it, because it was rolled back, instead it has allocation version of n that was built on common ancestor root 0.
 
 
 ## Pre-committed section
@@ -60,11 +92,5 @@ We add Rollback, to be able to rollback pre-committed state S1(pic) to committed
 
 ## Data manipulation
 `/v1/file` and `/v1/dir` uses pre-committed state to manipulate it, so instead of merged state before, we will use files from ``connectionObj.ApplyChanges`` section to build state upon
-
-## Empty commit
-It is suggested to send empty writemarker after client session is ended to commit all the changes and empty pre-commit and speculative sections.
-
-## Challenge protocol
-Challenge protocol do not change, everything works the same, the only difference is that rolled back data can be challenged and processed the same way as regular challenge. It is added for generality, to change as less as possible.
 
 
