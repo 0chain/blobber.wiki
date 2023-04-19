@@ -14,6 +14,8 @@ To provide a way to get back to previous correct state (S0), even if it is commi
 We should assume that client-blobber interactions (data upload, connection_commit) are decoupled from blobber-blockchain-validator interactions (write_marker submit, challenge complete). It is achieved mainly by using chains of writemarkers during completing challenges, which in order allows blobbers not to store all the versions of allocations, but use the latest one and do not store any earlier versions. 
 
 ## Direct flow
+![image](https://user-images.githubusercontent.com/5922236/233198209-3d107bd0-2784-4b47-9c23-e87e32132d10.png)
+
 - user uploads 2 files, f1 and f2
 - user commits them with writemarker W1
 - files are moved to precommit directory with version 1
@@ -25,9 +27,21 @@ We should assume that client-blobber interactions (data upload, connection_commi
 - user commits with W3
 - f2 is deleted in filestore, f3 is added changing fs version to 2
 - f4 is moved to precommit changing the version to 3
-![image](https://user-images.githubusercontent.com/5922236/233194168-3a6bdf29-ce94-42d9-a416-eb126d7c4689.png)
 
 ## Rollback flow
+![image](https://user-images.githubusercontent.com/5922236/233197867-60cd4caa-b759-4ed2-b773-e73d7c5a40ad.png)
+
+- user uploads 2 files, f1 and f2
+- user commits them with writemarker W1
+- files are moved to precommit directory with version 1
+- user uploads f3 and deletes f2
+- user commits with writemarker W2
+- f1 and f2 are moved to filestore with version 1
+- f3 and delete of f2 (REF table record) are moved to the precommit dir with version 2
+- user uploads f4
+- user rollbacks with empty writemarker W2e
+- precommit dir is discarded as well as temp dir and allocation gets back to version 1
+- f3 is aploaded and committed with writemarker W3
 
 
 ## Pre-committed section
