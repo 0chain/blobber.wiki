@@ -13,8 +13,8 @@ To provide a way to get back to previous correct state (S0), even if it is commi
 # Implementation
 We should assume that client-blobber interactions (data upload, connection_commit) are decoupled from blobber-blockchain-validator interactions (write_marker submit, challenge complete). It is achieved mainly by using chains of writemarkers during completing challenges, which in order allows blobbers not to store all the versions of allocations, but use the latest one and do not store any earlier versions. 
 
-Regular flow
-![image](https://user-images.githubusercontent.com/5922236/233192682-8d5adb01-40be-46d6-aa61-7a6aaf349dd0.png)
+Simple flow
+![image](https://user-images.githubusercontent.com/5922236/233193065-2d4048ad-957f-44bd-9246-4b3fd0f2e705.png)
 
 
 
