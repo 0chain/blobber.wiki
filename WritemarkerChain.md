@@ -29,11 +29,18 @@ If the **Previous Chain Hash** is empty (first write marker), the allocation roo
 - The blockchain computes the chain hash using the stored previous marker and verifies the integrity of the entire chain.
 
 ### 3. Cryptographic Verification
-The Write Marker payload includes:
+The Write Marker Signature payload includes:
 - **Chain Hash**
 - **Previous Chain Hash**
 - **Chain Size**
-- **User Signature**
+- **Allocation Root**
+- **Previous Allocation Root**
+- **Client ID**
+- **Blobber ID**
+- **Timestamp**
+- **Allocation ID**
+- **Write marker Size**
+- **File Meta Root**
 
 The blockchain and validators verify:
 1. **The correctness of the chain hash** using the SHA-256 function.
@@ -55,4 +62,30 @@ func CalculateChainHash(prevChainHash, newRoot string) string {
     hasher.Write(newBytes) //nolint:errcheck
     return hex.EncodeToString(hasher.Sum(nil))
 }
+```
+
+## Diagram: Chained Write Markers
+### 1. Chaining Process
+```mermaid
+sequenceDiagram
+    participant WM1 as Write Marker 1
+    participant WM2 as Write Marker 2
+    participant WM3 as Write Marker 3
+    participant Blockchain
+
+    WM1->>WM2: Prev Chain Hash + Allocation Root
+    WM1->>WM2: Chain Size = Size(WM1)
+    WM2->>WM3: Prev Chain Hash + Allocation Root
+    WM2->>WM3: Chain Size = Size(WM1) + Size(WM2)
+    WM3->>Blockchain: Submit latest marker with chain
+```
+
+### 2. Verification Process
+```mermaid
+sequenceDiagram
+    participant Blobber
+    participant Blockchain
+    Blobber->>Blockchain: Submit Write Marker Chain
+    Blockchain->>Blockchain: Compute Chain Hash & Verify Chain Size
+    Blockchain-->>Blobber: Accept if valid, reject if invalid
 ```
