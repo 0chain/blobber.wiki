@@ -50,3 +50,42 @@ To resolve this, a structured repair process is required to restore all blobbers
 ### **4. Ensuring Synchronization**
 - Once all files are synchronized, **all blobbers should have the same allocation root** as the master set.
 - This ensures that all blobbers in the allocation are **fully synchronized** and maintain **data consistency**.
+
+---
+
+# **UML Diagram: Blobber Repair Process (4 Data + 2 Parity, 2 Sets)**
+
+```mermaid
+sequenceDiagram
+    participant SDK
+    participant LeadBlobberMaster(Blobber1) as Lead Blobber (Master Set - Root A)
+    participant LeadBlobberSecondary(Blobber5) as Lead Blobber (Secondary Set - Root B)
+    participant Blobber2 as Blobber 2 (Master Set - Root A)
+    participant Blobber3 as Blobber 3 (Master Set - Root A)
+    participant Blobber4 as Blobber 4 (Master Set - Root A)
+    participant Blobber6 as Blobber 6 (Secondary Set - Root B)
+    participant DiffFunction as Diff Function
+    participant Executor as Operation Executor
+
+    %% Step 1: Fetch Allocation Roots and Consensus
+    SDK->>LeadBlobberMaster(Blobber1): Fetch Allocation Root (A)
+    SDK->>Blobber2: Fetch Allocation Root (A)
+    SDK->>Blobber3: Fetch Allocation Root (A)
+    SDK->>Blobber4: Fetch Allocation Root (A)
+    SDK->>LeadBlobberSecondary(Blobber5): Fetch Allocation Root (B)
+    SDK->>Blobber6: Fetch Allocation Root (B)
+
+    SDK->>SDK: Take Consensus (4 Data Shards)
+    SDK->>SDK: Form Master Set (Blobber1-4, Root A) & Secondary Set (Blobber5-6, Root B)
+
+    loop Paginated File Listing
+        SDK->>LeadBlobberMaster(Blobber1): List Files (Paginated)
+        SDK->>LeadBlobberSecondary(Blobber5): List Files (Paginated)
+
+        SDK->>DiffFunction: Compare Files Across Master (A) & Secondary (B)
+        DiffFunction->>SDK: Return Batch of Repair Operations
+        SDK->>Executor: Process Batch of Operations
+    end
+
+    SDK->>SDK: Repeat Until All Files Are Processed
+    SDK->>SDK: All Blobbers Now Have Same Allocation Root (A)
