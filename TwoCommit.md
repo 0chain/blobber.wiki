@@ -43,29 +43,91 @@ We should assume that client-blobber interactions (data upload, connection_commi
 - precommit dir is discarded as well as temp dir and allocation gets back to version 1
 - f3 is aploaded and committed with writemarker W3
 
-## Allocation versioning
-We need to introduce a common version of allocation to be able to sync the state of each blobber. We will use writemarker.timestamp for that purpose. User should issue writemarkers all with exactly the same timestamp when committing the write, the version of allocation is the timestamp of corresponding writemarker to precommit directory. 
+## Rollback Marker in Write Commitments
 
-##Empty writemarker
+### Overview  
+The **Write Marker** is a cryptographic proof used to track and verify committed writes to blobbers, ensuring data integrity and synchronization across the network.  
+
+To maintain a **consistent allocation state across blobbers**, we introduce a **common allocation versioning mechanism** using the `timestamp` field of the **Write Marker**.  
+
+In cases where a user needs to **undo a partial or incorrect write**, we utilize an **Empty Write Marker** as a rollback mechanism. This allows blobbers to revert to a previously committed state, ensuring data consistency and preventing unintended writes.  
+
+---
+
+### Write Marker Structure  
+A **Write Marker** consists of the following fields:  
+
 ```go
 type WriteMarker struct {
-	AllocationRoot         string           `json:"allocation_root"` // the root of previous allocation
-	PreviousAllocationRoot string           `json:"prev_allocation_root"` // the root of the same previous allocation
-	FileMetaRoot           string           `json:"file_meta_root"` // the same as previous
-	AllocationID           string           `json:"allocation_id"` 
-	Size                   int64            `json:"size"` //is zero
-	BlobberID              string           `json:"blobber_id"`
-	Timestamp              common.Timestamp `json:"timestamp"` //the same as timestamp of reverted writemarker
-	ClientID               string           `json:"client_id"`
-	Signature              string           `json:"signature"`
+	AllocationRoot         string `json:"allocation_root"`  // Root hash of the current allocation state
+	PreviousAllocationRoot string `json:"prev_allocation_root"` // Root hash of the previous state
+	FileMetaRoot           string `json:"file_meta_root"`  // Merkle root of the file metadata
+	AllocationID           string `json:"allocation_id"`  // Unique identifier for the allocation
+	Size                   int64  `json:"size"`  // Size of the committed data
+	ChainSize              int64  `json:"chain_size"`  // Total committed data size in the chain
+	ChainHash              string `json:"chain_hash"`  // Cumulative hash of all Write Markers in the chain
+	ChainLength            int    `json:"chain_length"`  // Number of markers in the chain
+	BlobberID              string `json:"blobber_id"`  // Blobber storing the data
+	Timestamp              int64  `json:"timestamp"`  // Timestamp marking the version of the allocation
+	ClientID               string `json:"client_id"`  // User issuing the Write Marker
+	Signature              string `json:"signature"`  // Digital signature for validation
 }
-
 ```
-Empty writemarker is used to rollback the writemarker of current precommit directory and discard those changes.
 
-The timestamp of empty writemarker should be exactly the same as the version of precommit directory user wants to rollback. After the rollback version of commit directory is used (empty writemarker is skipped)
+## Allocation Versioning
 
-Empty writemarker is committed to blockchain as usual writemarker.
+### Overview
+Allocation versioning ensures that all blobbers maintain a **consistent state** of the stored data by assigning a **common version** to each allocation. This versioning mechanism prevents inconsistencies across the storage network, especially when handling **concurrent writes, rollbacks, and state synchronization**.
+
+The version of an allocation is determined by the **timestamp** of the corresponding **Write Marker** during a commit operation. By enforcing a uniform versioning scheme, we ensure seamless synchronization across all blobbers in the network.
+
+---
+
+### Versioning Mechanism
+
+#### 1. Write Marker Timestamp as Allocation Version
+Each allocation version is defined by the `timestamp` field of the **Write Marker** submitted during a write operation. This ensures that all blobbers in an allocation agree on the same version.
+
+- **All Write Markers issued for a single commit must have the exact same timestamp**.
+- The **allocation version** is determined by the `timestamp` of the Write Marker used at the **pre-commit directory level**.
+- Blobbers rely on this timestamp to **synchronize allocation states** and ensure consistency across storage nodes.
+
+#### 2. Handling Partial Commits
+In cases where only a subset of blobbers receive a **Write Marker**, the **allocation versioning mechanism** allows the system to roll back to a previous state to maintain consistency. This prevents inconsistencies caused by **network failures, incomplete writes, or misbehaving blobbers**.
+
+#### 3. Preventing Divergence Across Blobbers
+If blobbers operate with different versions of the same allocation, data inconsistency can arise. To mitigate this:
+- Blobbers must reject Write Markers that **do not match the expected allocation version**.
+- Clients must **issue Write Markers with a uniform timestamp** across all blobbers within an allocation.
+- The **previous allocation root** is stored in the Write Marker, allowing verification of changes between versions.
+
+---
+
+### Rollback Mechanism
+
+#### 1. Purpose of Rollback
+A rollback is required when an allocation needs to be reverted to a previously committed state due to:
+- **Failed writes**
+- **Partial commits (some blobbers accepted, others didn't)**
+- **Incorrect data updates**
+
+#### 2. Using an Empty Write Marker for Rollback
+An **Empty Write Marker** is used to perform a rollback, discarding uncommitted changes and restoring the last valid allocation state.
+
+#### Rollback Process:
+1. **Identify the Target State:**
+   - The rollback timestamp must match the `timestamp` of the pre-commit directory to be reverted.
+   - The `allocation_root` in the rollback marker is set to the **allocation root of the last valid state**.
+
+2. **Issue an Empty Write Marker:**
+   - The rollback marker contains **zeroed-out data changes**, effectively nullifying the write.
+   - The `size` field in the rollback marker is set to the **negative of the previous Write Marker size**, canceling the write operation.
+
+3. **Update Chain Hash and Chain Size:**
+   - The system recalculates the **new chain hash** and **chain size**, ensuring that the rollback is cryptographically linked to the write history.
+
+This mechanism ensures that **blobbers can independently verify and apply rollbacks**, maintaining a consistent and reliable allocation state.
+
 
 
 ## Challenge protocol
