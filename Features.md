@@ -10,3 +10,5 @@ You can upload, download, move and and delete files from dStorage. Not only that
 ### [Download](Features-Download)
 - [Download](Features-Download#download):
 - [LiveDownload](Features-Download#livedownload):
+
+### [Repair](repair)
